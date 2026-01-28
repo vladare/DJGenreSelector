@@ -1,0 +1,280 @@
+===========================================
+= FINAL GENRE CLUSTER MAPPING FOR PICARD
+= (Wildcard-based, no BPM, no tags)
+= Genre = 1 of 12 clusters
+===========================================
+
+= CLUSTERS (TARGET VALUES, Title Case)
+= Ambient
+= Psychill
+= Psybient
+= PsyDub
+= Organic
+= Downtempo
+= Chillhouse
+= Melodic House & Techno
+= Prog-Psy
+= Prog-Trance
+= Techno
+= Electronica
+
+
+===========================================
+= PROG-PSY (MOST SPECIFIC FIRST)
+===========================================
+psygressive=Prog-Psy
+psy-prog=Prog-Psy
+progressive psytrance=Prog-Psy
+progressive psy=Prog-Psy
+full-on psytrance=Prog-Psy
+full on psytrance=Prog-Psy
+forest psytrance=Prog-Psy
+forest psy=Prog-Psy
+dark psytrance=Prog-Psy
+darkpsy=Prog-Psy
+dark psychedelic=Prog-Psy
+goa trance=Prog-Psy
+goa=Prog-Psy
+psytrance=Prog-Psy
+psy trance=Prog-Psy
+psy-trance=Prog-Psy
+psychedelic trance=Prog-Psy
+
+psy=Prog-Psy
+
+
+===========================================
+= PROG-TRANCE
+===========================================
+progressive trance=Prog-Trance
+prog trance=Prog-Trance
+uplifting trance=Prog-Trance
+melodic trance=Prog-Trance
+vocal trance=Prog-Trance
+
+trance=Prog-Trance
+
+
+===========================================
+= TECHNO
+===========================================
+minimal techno=Techno
+deep techno=Techno
+hypnotic techno=Techno
+industrial techno=Techno
+acid techno=Techno
+hard techno=Techno
+
+tech house=Techno
+tech-house=Techno
+
+techno=Techno
+
+
+===========================================
+= MELODIC HOUSE & TECHNO
+===========================================
+melodic house &amp; techno=Melodic House & Techno
+melodic house & techno=Melodic House & Techno
+melodic house and techno=Melodic House & Techno
+melodic techno=Melodic House & Techno
+melodic tech house=Melodic House & Techno
+
+
+===========================================
+= CHILLHOUSE (HOUSE-FAMILY, NON-ETHNO)
+===========================================
+deep house=Chillhouse
+chill house=Chillhouse
+chillhouse=Chillhouse
+tropical house=Chillhouse
+balearic house=Chillhouse
+disco house=Chillhouse
+nu disco=Chillhouse
+nu-disco=Chillhouse
+nudisco=Chillhouse
+indie dance=Chillhouse
+
+house=Chillhouse
+
+
+===========================================
+= ORGANIC / WORLD / ETHNO
+===========================================
+organic house=Organic
+organic electronic=Organic
+organic=Organic
+
+world fusion=Organic
+worldbeat=Organic
+world beat=Organic
+world music=Organic
+world=Organic
+
+ethno=Organic
+ethnic electronic=Organic
+*ethnic*=Organic
+
+tribal house=Organic
+tribal=Organic
+
+afro house=Organic
+african blues=Organic
+african=Organic
+afro=Organic
+
+balkan brass band=Organic
+balkan beats=Organic
+balkan=Organic
+
+gnawa=Organic
+desert blues=Organic
+
+eastern european pop=Organic
+western african pop=Organic
+
+world folk=Organic
+folk=Organic
+
+ethnic house=Organic
+ethno house=Organic
+*folk*=Organic
+*Folk, World, & Country*=Organic
+*balkan*=Organic
+
+
+===========================================
+= DOWNTEMPO
+===========================================
+balearic downtempo=Downtempo
+balearic beat=Downtempo
+trip hop=Downtempo
+trip-hop=Downtempo
+lo-fi hip hop=Downtempo
+lofi hip hop=Downtempo
+
+chillout=Downtempo
+chill out=Downtempo
+
+downtempo=Downtempo
+
+
+===========================================
+= PSYDUB
+===========================================
+psy dub=PsyDub
+psydub=PsyDub
+hallucinogenic dub=PsyDub
+dub techno=PsyDub
+
+
+===========================================
+= PSYBIENT
+===========================================
+psy ambient=Psybient
+psy-ambient=Psybient
+psybient=Psybient
+
+
+===========================================
+= PSYCHILL
+===========================================
+psychill=Psychill
+psy-chill=Psychill
+psydown=Psychill
+
+
+===========================================
+= AMBIENT
+===========================================
+space ambient=Ambient
+drone ambient=Ambient
+dark ambient=Ambient
+cinematic ambient=Ambient
+new age ambient=Ambient
+soundscape=Ambient
+soundscapes=Ambient
+drone=Ambient
+
+ambient=Ambient
+
+
+===========================================
+= ELECTRONICA / IDM / DNB / BREAKS
+===========================================
+electronica=Electronica
+electronic=Electronica
+idm=Electronica
+glitch-hop=Electronica
+glitch hop=Electronica
+glitch=Electronica
+leftfield=Electronica
+experimental electronic=Electronica
+experimental=Electronica
+abstract=Electronica
+
+breakbeat=Electronica
+nu breaks=Electronica
+nu break=Electronica
+breaks=Electronica
+
+dnb=Electronica
+drum and bass=Electronica
+drum & bass=Electronica
+jungle=Electronica
+
+
+===========================================
+= FALLBACK
+===========================================
+# Жодних auto-map для rock/jazz/metal/pop etc.
+# Вони НЕ мапляться в Electronica автоматично.
+# Все, що не підпало під правила вище, може бути
+# оброблено окремою логікою в Collector.
+
+
+===========================================
+= FINAL CLUSTER SELECTION (DOC ONLY)
+===========================================
+# Це не правила маппінгу, тільки опис логіки вибору.
+#
+# 1) "Electronica" вважається generic (fallback),
+#    всі інші кластери — non-generic.
+#
+# 2) Якщо серед mapped_clusters є ≥1 non-generic,
+#    Collector має обрати перший у цьому пріоритетному списку:
+#
+Psychill
+Psybient
+PsyDub
+Prog-Psy
+Prog-Trance
+Downtempo
+Organic
+Melodic House & Techno
+Chillhouse
+Techno
+Ambient
+
+#
+# 3) Якщо non-generic немає, але є Electronica → Electronica.
+# 4) Якщо немає нічого → кластер не змінюється в коді.
+
+Electronica
+
+===========================================
+= FINAL CLUSTER PRIORITY
+===========================================
+
+Psychill
+Psybient
+PsyDub
+Prog-Psy
+Prog-Trance
+Downtempo
+Organic
+Melodic House & Techno
+Chillhouse
+Techno
+Ambient
+Electronica
