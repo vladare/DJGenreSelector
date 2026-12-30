@@ -35,19 +35,37 @@ Genre clusters are defined entirely by the user in the mapping configuration. Th
 
 ## Requirements
 
-- **MusicBrainz Picard**: Version 2.10, 2.11, or 2.12
+- **MusicBrainz Picard**: Version 2.10, 2.11, or 2.12 (2.x series — Picard 3.x is not yet supported, see Installation)
 - **Python**: 3.9 or higher
 - **Discogs API Token**: (Optional but recommended) For Discogs metadata fetching
 
 ## Installation
 
+**DJ Genre Selector targets the Picard 2.x plugin system.** The plugin declares
+`PLUGIN_API_VERSIONS = ["2.10", "2.11", "2.12"]` in `dj_genre_selector/__init__.py` and
+has no `MANIFEST.toml`, which is the format Picard 3.x requires. A user running
+Picard 3.0.2 confirmed in issue #1 (@Burinis) that copying the plugin folder into
+Picard 3's plugins location does not make it appear in the plugin list.
+
+### Installing for Picard 2.10 – 2.12
+
 1. Download or clone this repository
-2. Copy the `dj_genre_selector` folder to your Picard plugins directory:
+2. Copy the `dj_genre_selector` folder to your Picard 2.x plugins directory:
    - **Windows**: `%LOCALAPPDATA%\MusicBrainz\Picard\plugins\`
    - **macOS**: `~/Library/Application Support/MusicBrainz/Picard/plugins/`
    - **Linux**: `~/.config/MusicBrainz/Picard/plugins/`
 3. Restart Picard
 4. Enable the plugin in Picard: `Options` → `Plugins` → Check "DJ Genre Selector"
+
+### On Picard 3.x
+
+Picard 3 rewrote the plugin system. Plugins are loaded from a separate `plugins3`
+directory (on Windows: `%APPDATA%\MusicBrainz\Picard\plugins3\`, i.e. the roaming
+AppData location; overridable via the `PICARD_PLUGIN_DIR` environment variable), and
+each plugin directory must contain a `MANIFEST.toml` manifest. Directories without a
+valid manifest are skipped by the loader, so this plugin cannot currently be installed
+on Picard 3.0 at all — there is no working copy-into-plugins3 path. Until the plugin
+ships a 3.x-compatible manifest, use Picard 2.10–2.12 with the paths above.
 
 ## Configuration
 
